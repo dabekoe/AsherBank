@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AsherBank SMS Sender</title>
+    <style>
+        body { font-family: Arial; background: #f7f9fc; display: flex; justify-content: center; align-items: center; min-height: 100vh; color: #333; }
+        .container { background: #fff; padding: 30px 40px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); width: 500px; }
+        h1 { text-align: center; color: #007bff; margin-bottom: 25px; }
+        label { font-weight: bold; }
+        input[type="text"], textarea, input[type="file"] { width: 100%; padding: 10px; margin: 8px 0 15px 0; border: 1px solid #ccc; border-radius: 8px; font-size: 14px; }
+        textarea { resize: vertical; }
+        button { background: #007bff; color: #fff; padding: 12px; border: none; border-radius: 8px; width: 100%; font-size: 16px; cursor: pointer; margin-top: 5px; }
+        button:hover { background: #0056b3; }
+        .option-group { margin-bottom: 20px; }
+        .option-group input { margin-right: 8px; }
+        .error { color: #dc3545; font-weight: bold; margin-bottom: 15px; text-align: center; }
+        .preview { background: #f0f0f0; padding: 10px; border-radius: 8px; margin-bottom: 15px; }
+    </style>
+    <script>
+        function toggleInputs() {
+            const option = document.querySelector('input[name="option"]:checked').value;
+            document.getElementById("single_input").style.display = option === "single" ? "block" : "none";
+            document.getElementById("bulk_input").style.display = option === "bulk" ? "block" : "none";
+        }
+    </script>
+</head>
+<body onload="toggleInputs()">
+    <div class="container">
+        <h1>📩 AsherBank SMS Sender</h1>
+        {% if error %}<div class="error">{{ error }}</div>{% endif %}
+        {% if preview %}<div class="preview"><strong>Message Preview:</strong><br>{{ preview }}</div>{% endif %}
+        <form method="post" enctype="multipart/form-data">
+            <div class="option-group">
+                <label>Send Option:</label><br>
+                <input type="radio" name="option" value="single" {% if option != "bulk" %}checked{% endif %} onclick="toggleInputs()"> Single SMS
+                <input type="radio" name="option" value="bulk" {% if option == "bulk" %}checked{% endif %} onclick="toggleInputs()"> Bulk SMS
+            </div>
+
+            <div id="single_input">
+                <label>Recipient Number:</label>
+                <input type="text" name="number" value="{{ number or '' }}" placeholder="+233XXXXXXXXX">
+            </div>
+
+            <div id="bulk_input">
+                <label>Upload Excel/CSV file (.xlsx/.csv) with numbers:</label>
+                <input type="file" name="excel_file" accept=".xlsx,.csv">
+                <p>OR paste numbers manually (comma separated):</p>
+                <textarea name="numbers" placeholder="+23324..., +23320..., ...">{% if numbers_list %}{{ numbers_list|join(', ') }}{% endif %}</textarea>
+            </div>
+
+            <label>Message:</label>
+            <textarea name="message" rows="4" placeholder="Type your SMS here...">{{ message or '' }}</textarea>
+
+            <button type="submit" name="preview">Preview Message</button>
+            <button type="submit">Send SMS</button>
+        </form>
+    </div>
+</body>
+</html>

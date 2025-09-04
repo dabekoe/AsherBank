@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SMS Results</title>
+    <style>
+        body { font-family: Arial; background: #f7f9fc; display: flex; justify-content: center; align-items: center; min-height: 100vh; color: #333; }
+        .container { background: #fff; padding: 30px 40px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); width: 500px; }
+        h1 { text-align: center; color: #28a745; margin-bottom: 25px; }
+        ul { list-style-type: none; padding-left: 0; }
+        li { padding: 10px; border-bottom: 1px solid #eee; }
+        li:last-child { border-bottom: none; }
+        .success { color: #28a745; font-weight: bold; }
+        .failure { color: #dc3545; font-weight: bold; }
+        a { display: block; text-align: center; margin-top: 20px; text-decoration: none; color: #007bff; font-weight: bold; }
+        a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>✅ SMS Results</h1>
+        <ul>
+            {% for number, result in results.items() %}
+                <li>SMS to {{ number }}: 
+                    {% if "✅" in result %}
+                        <span class="success">{{ result }}</span>
+                    {% else %}
+                        <span class="failure">{{ result }}</span>
+                    {% endif %}
+                </li>
+            {% endfor %}
+        </ul>
+        <a href="/">⬅ Send More SMS</a>
+    </div>
+</body>
+</html>
